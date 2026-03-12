@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "David Lucas",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb2", "top": -51, "left": 185.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -38.4, "left": -71.96, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -118.8,
+      "left": 243.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 251.1,
+      "left": 178.3,
+      "attrs": { "distance": "2" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 62.4,
+      "left": 258.65,
+      "rotate": 270,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "h0.15", "v182.4", "h316.8" ] ],
+    [ "ultrasonic1:TRIG", "esp:25", "green", [ "v57.6", "h-346", "v-278.4" ] ],
+    [ "ultrasonic1:ECHO", "esp:27", "green", [ "v76.8", "h-375.2", "v-278.4", "h9.6" ] ],
+    [ "ultrasonic1:GND", "bb2:tn.25", "black", [ "v38.4", "h277.2", "v-364.8" ] ],
+    [ "esp:GND.2", "bb2:tn.1", "black", [ "v0", "h105.6", "v-19.2" ] ],
+    [ "led1:C", "bb2:tn.5", "green", [ "v19.2", "h10", "v28.8" ] ],
+    [ "led1:A", "bb2:9t.d", "green", [ "v0", "h19.2" ] ],
+    [ "bb2:9b.j", "esp:26", "green", [ "v19.2", "h-211.2", "v-192", "h-182.4", "v144" ] ],
+    [ "r1:1", "bb2:9b.i", "", [ "$bb" ] ],
+    [ "r1:2", "bb2:9t.e", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
